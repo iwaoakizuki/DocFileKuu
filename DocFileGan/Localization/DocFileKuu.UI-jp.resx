@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <metadata name="DocFileKuu.TargetVersion">
+    <value>0.1.0</value>
+  </metadata>
+  <metadata name="DocFileKuu.ResourceSchemaVersion">
+    <value>1</value>
+  </metadata>
+  <data name="AppTitle" xml:space="preserve">
+    <value>DocFileKuu</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="AutoStart" xml:space="preserve">
+    <value>Windowsサインイン時に起動</value>
+  </data>
+  <data name="StopHost" xml:space="preserve">
+    <value>常駐管理を終了</value>
+  </data>
+  <data name="HostReady" xml:space="preserve">
+    <value>常駐管理：稼働中</value>
+  </data>
+  <data name="HostStopped" xml:space="preserve">
+    <value>常駐管理：停止中、または接続できません</value>
+  </data>
+  <data name="NotImplemented" xml:space="preserve">
+    <value>文書の監視・取り込み・分類・検索は未実装です。</value>
+  </data>
+  <data name="Reconnect" xml:space="preserve">
+    <value>常駐管理を起動・再接続</value>
+  </data>
+  <data name="NewWindow" xml:space="preserve">
+    <value>新しいウィンドウを開く</value>
+  </data>
+  <data name="ExecutableMissing" xml:space="preserve">
+    <value>起動するEXEの絶対パスと実在を確認してください。</value>
+  </data>
+  <data name="StartupTimeout" xml:space="preserve">
+    <value>15秒以内に起動応答を確認できませんでした。</value>
+  </data>
+  <data name="Opened" xml:space="preserve">
+    <value>DocFileKuuの画面を表示しました。</value>
+  </data>
+  <data name="ProtocolError" xml:space="preserve">
+    <value>未対応の通信要求または版です。</value>
+  </data>
+  <data name="RequestFailed" xml:space="preserve">
+    <value>操作を完了できませんでした。状態と実行パスを確認してください。</value>
+  </data>
+  <data name="AutoStartTooLong" xml:space="preserve">
+    <value>自動起動コマンドが長すぎます。配置先を確認してください。</value>
+  </data>
+</root>

@@ -1,0 +1,230 @@
+{
+  "examples": {
+    "en": "Translate DocFileKuu.UI.resx into [TARGET LANGUAGE]. Explicitly follow translationSkill in DocFileKuu.TranslationGuide.json. Current RESX values are primary; preserve IDs, XML, placeholders and versions. Report discrepancies.",
+    "ja": "DocFileKuu.UI.resxを対象言語へ翻訳してください。DocFileKuu.TranslationGuide.jsonのtranslationSkillを明示参照し、現在のRESXを一次資料としてID・XML・引数・版を保持し、相違を報告してください。",
+    "es": "Traduce DocFileKuu.UI.resx al idioma destino. Sigue translationSkill de DocFileKuu.TranslationGuide.json; usa el RESX actual como fuente principal y conserva IDs, XML, argumentos y versiones. Informa discrepancias."
+  },
+  "guideFormatVersion": "1",
+  "targetDocFileKuuVersion": "0.1.0",
+  "resourceSchemaVersion": "1",
+  "translationSkill": {
+    "sourcePriority": "Current RESX values are primary regardless of language; this English guide is secondary context.",
+    "instructions": [
+      "Translate only user-visible data/value text.",
+      "Preserve IDs, XML, metadata, placeholders, newlines, meaningful spaces and access keys.",
+      "Do not translate user documents, IDs, enum/JSON/protocol keys or paths.",
+      "Report discrepancies, missing IDs and Unverified entries. Never invent context.",
+      "Check UI fit; do not send user data."
+    ]
+  },
+  "entries": {
+    "AppTitle": {
+      "englishMeaning": "DocFileKuu",
+      "usage": "Application title",
+      "location": "GUI and tray",
+      "context": "Application title",
+      "sourceEvidence": [
+        "DocFileGan/App.xaml.cs:47",
+        "DocFileGan/MainWindow.xaml.cs:16",
+        "DocFileGanMCP/App.xaml.cs:45",
+        "DocFileGanMCP/App.xaml.cs:49",
+        "DocFileGanMCP/App.xaml.cs:63"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "a9b0b8dc4f06d7da191a37b2977ac7d7ce8ba4b3f1065883ca6f9a90d80b79c1"
+    },
+    "Open": {
+      "englishMeaning": "Open",
+      "usage": "Tray action to open or reactivate the GUI",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Tray action to open or reactivate the GUI",
+      "sourceEvidence": [
+        "DocFileGanMCP/App.xaml.cs:43"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "3aa692fcaae417d44b41e4a0b7794cd62239768343a425c68887d6de0f45b13e"
+    },
+    "Status": {
+      "englishMeaning": "Status",
+      "usage": "Tray action to display host diagnostics",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Tray action to display host diagnostics",
+      "sourceEvidence": [
+        "DocFileGanMCP/App.xaml.cs:44"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "70e39859279e3de126cb608f04b555c98a7577bee1ef37b08c3293d0cbece907"
+    },
+    "AutoStart": {
+      "englishMeaning": "Start at Windows sign-in",
+      "usage": "Tray checkbox controlling current-user startup registration",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Tray checkbox controlling current-user startup registration",
+      "sourceEvidence": [
+        "DocFileGanMCP/App.xaml.cs:46"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "6d0b6aa652db85488d9bbd601cd34c6a8daf1fc46281ee8a002fdfb67ac34483"
+    },
+    "StopHost": {
+      "englishMeaning": "Exit background host",
+      "usage": "Tray action ending the resident host; does not change sign-in startup",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Tray action ending the resident host; does not change sign-in startup",
+      "sourceEvidence": [
+        "DocFileGanMCP/App.xaml.cs:53"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "86d176326e2badffa67a1c0710b1686c2e123c360ac32949770ec18558c4a228"
+    },
+    "HostReady": {
+      "englishMeaning": "Background host: running",
+      "usage": "Host connection status",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Host connection status",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:71",
+        "DocFileGanMCP/BackgroundHost.cs:20"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "70a6ab8fe80ddb210423db7ccbc65d261875217d92f6f458a9301176ee922a75"
+    },
+    "HostStopped": {
+      "englishMeaning": "Background host: stopped or unavailable",
+      "usage": "Disconnected GUI status; polling must not restart the host",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Disconnected GUI status; polling must not restart the host",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:75",
+        "DocFileGanMCP/BackgroundHost.cs:71",
+        "DocFileGanMCP/BackgroundHost.cs:137"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "bc0a826f8b0c25fb50c99530349dbca26dc2c800e618e01bbbe937a837991767"
+    },
+    "NotImplemented": {
+      "englishMeaning": "Document monitoring, ingestion, classification and search are not implemented.",
+      "usage": "M1 scope notice on the GUI",
+      "location": "M1 host, GUI or launch reply",
+      "context": "M1 scope notice on the GUI",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:17"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "c2e0df5f4e19017be5acbdc1eb8c9a8959c59c6a2429c9b3b45da98f6102370a"
+    },
+    "Reconnect": {
+      "englishMeaning": "Start or reconnect to background host",
+      "usage": "Explicit GUI action allowed to start the host",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Explicit GUI action allowed to start the host",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:18"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "eb74a610f2e685ece4035976940387795d6a776ab484f4779b65e7b6de4fcd56"
+    },
+    "NewWindow": {
+      "englishMeaning": "Open a new window",
+      "usage": "Label of the button that opens another main window",
+      "location": "Main window, below the reconnect button",
+      "context": "The new window uses the existing GUI process and has its own view state.",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml:19",
+        "DocFileGan/MainWindow.xaml.cs:19"
+      ],
+      "placeholders": [],
+      "notes": "Ctrl+N invokes the same command. The button label also provides its accessible name.",
+      "sourceValueSha256": "022d8c0961ef99432ebfb782f24209b2e8ba9f45b61a4db4061e608fec7b859a"
+    },
+    "ExecutableMissing": {
+      "englishMeaning": "Check the absolute path and existence of the executable.",
+      "usage": "Executable validation error",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Executable validation error",
+      "sourceEvidence": [
+        "DocFileGan/Integration/Runtime.cs:49",
+        "DocFileGanMCP/DocFileKuuLauncher.cs:23"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "1f7f93c07e0b852f7f9fa9cfc1724a6aad63b50a0efed051fcce77f547787906"
+    },
+    "StartupTimeout": {
+      "englishMeaning": "No startup response was received within 15 seconds.",
+      "usage": "GUI activation startup deadline",
+      "location": "M1 host, GUI or launch reply",
+      "context": "GUI activation startup deadline",
+      "sourceEvidence": [
+        "DocFileGanMCP/DocFileKuuLauncher.cs:45"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "433b1d2b6ba399d4fbea5a2e7f16af26ac9a12116f98dc9931cf5dd43cb69206"
+    },
+    "Opened": {
+      "englishMeaning": "The DocFileKuu window has been displayed.",
+      "usage": "Successful GUI activation reply returned through MCP",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Successful GUI activation reply returned through MCP",
+      "sourceEvidence": [
+        "DocFileGan/Integration/WindowActivationServer.cs:28"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "d8c5a55798fb80580e81034efa474f20d0791756c4dfd0ccc1e1630a61da4793"
+    },
+    "ProtocolError": {
+      "englishMeaning": "Unsupported request or protocol version.",
+      "usage": "IPC validation error",
+      "location": "M1 host, GUI or launch reply",
+      "context": "IPC validation error",
+      "sourceEvidence": [
+        "DocFileGan/Integration/WindowActivationServer.cs:28",
+        "DocFileGanMCP/BackgroundHost.cs:83",
+        "DocFileGanMCP/BackgroundHost.cs:131",
+        "DocFileGanMCP/BackgroundHost.cs:138"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "4bc70ab0dab4fd5e5f3b2ca938f02b85f7ae693c23a09088895a9cbb30e46f7b"
+    },
+    "RequestFailed": {
+      "englishMeaning": "The operation could not be completed. Check the status and executable paths.",
+      "usage": "General user-visible operation failure",
+      "location": "M1 host, GUI or launch reply",
+      "context": "General user-visible operation failure",
+      "sourceEvidence": [
+        "DocFileGan/App.xaml.cs:47",
+        "DocFileGan/MainWindow.xaml.cs:24",
+        "DocFileGanMCP/App.xaml.cs:49",
+        "DocFileGanMCP/App.xaml.cs:63",
+        "DocFileGanMCP/BackgroundHost.cs:142"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "a72c742fb33e583917738dd264f48fc58b3782f92c5915c0beceedfa0824f50d"
+    },
+    "AutoStartTooLong": {
+      "englishMeaning": "The startup command is too long. Check the installation location.",
+      "usage": "Run registry command length limit",
+      "location": "M1 host, GUI or launch reply",
+      "context": "Run registry command length limit",
+      "sourceEvidence": [
+        "DocFileGanMCP/BackgroundHost.cs:55"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "b5cfcc4bb78ca4ab03ae214ca2539a36d41725f9e9f40bd5bc09b34ccebfce87"
+    }
+  }
+}

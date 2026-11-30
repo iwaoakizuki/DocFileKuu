@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>DocFileKuuMCP</RootNamespace>
+    <AssemblyName>DocFileKuuMCP</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="2.3.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <Compile Include="..\DocFileGan\Integration\LaunchProtocol.cs" Link="Integration\LaunchProtocol.cs" />
+    <Compile Include="..\DocFileGan\Integration\Runtime.cs" Link="Integration\Runtime.cs" />
+    <Compile Include="..\DocFileGan\Integration\UiText.cs" Link="Integration\UiText.cs" />
+    <EmbeddedResource Include="..\DocFileGan\Localization\DocFileKuu.UI-en.resx" LogicalName="DocFileKuu.Fallback.resources" />
+    <None Include="..\DocFileGan\Localization\*.resx" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\DocFileGan\Localization\*.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

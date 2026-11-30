@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <metadata name="DocFileKuu.TargetVersion">
+    <value>0.1.0</value>
+  </metadata>
+  <metadata name="DocFileKuu.ResourceSchemaVersion">
+    <value>1</value>
+  </metadata>
+  <data name="AppTitle" xml:space="preserve">
+    <value>DocFileKuu</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="AutoStart" xml:space="preserve">
+    <value>Start at Windows sign-in</value>
+  </data>
+  <data name="StopHost" xml:space="preserve">
+    <value>Exit background host</value>
+  </data>
+  <data name="HostReady" xml:space="preserve">
+    <value>Background host: running</value>
+  </data>
+  <data name="HostStopped" xml:space="preserve">
+    <value>Background host: stopped or unavailable</value>
+  </data>
+  <data name="NotImplemented" xml:space="preserve">
+    <value>Document monitoring, ingestion, classification and search are not implemented.</value>
+  </data>
+  <data name="Reconnect" xml:space="preserve">
+    <value>Start or reconnect to background host</value>
+  </data>
+  <data name="NewWindow" xml:space="preserve">
+    <value>Open a new window</value>
+  </data>
+  <data name="ExecutableMissing" xml:space="preserve">
+    <value>Check the absolute path and existence of the executable.</value>
+  </data>
+  <data name="StartupTimeout" xml:space="preserve">
+    <value>No startup response was received within 15 seconds.</value>
+  </data>
+  <data name="Opened" xml:space="preserve">
+    <value>The DocFileKuu window has been displayed.</value>
+  </data>
+  <data name="ProtocolError" xml:space="preserve">
+    <value>Unsupported request or protocol version.</value>
+  </data>
+  <data name="RequestFailed" xml:space="preserve">
+    <value>The operation could not be completed. Check the status and executable paths.</value>
+  </data>
+  <data name="AutoStartTooLong" xml:space="preserve">
+    <value>The startup command is too long. Check the installation location.</value>
+  </data>
+</root>

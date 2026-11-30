@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DocFileGan/DocFileKuu.csproj" />
+  <Project Path="DocFileGanMCP/DocFileKuuMCP.csproj" />
+</Solution>
