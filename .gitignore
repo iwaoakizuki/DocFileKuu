@@ -1,0 +1,25 @@
+# Local secret files (never commit)
+api-key.txt
+
+# Documents, notes, and shortcuts (keep out of Git tracking)
+*.md
+*.pdf
+*.txt
+*.lnk
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+
+# Visual Studio / .NET build artifacts
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
+*.db
+*.db-shm
+*.db-wal

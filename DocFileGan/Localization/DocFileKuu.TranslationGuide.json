@@ -5,7 +5,7 @@
     "es": "Traduce DocFileKuu.UI.resx al idioma destino. Sigue translationSkill de DocFileKuu.TranslationGuide.json; usa el RESX actual como fuente principal y conserva IDs, XML, argumentos y versiones. Informa discrepancias."
   },
   "guideFormatVersion": "1",
-  "targetDocFileKuuVersion": "0.1.0",
+  "targetDocFileKuuVersion": "0.2.0",
   "resourceSchemaVersion": "1",
   "translationSkill": {
     "sourcePriority": "Current RESX values are primary regardless of language; this English guide is secondary context.",
@@ -21,14 +21,17 @@
     "AppTitle": {
       "englishMeaning": "DocFileKuu",
       "usage": "Application title",
-      "location": "GUI and tray",
-      "context": "Application title",
+      "location": "Main window, dialogs, and system tray",
+      "context": "Displayed as window title, header title, and tray tooltip",
       "sourceEvidence": [
-        "DocFileGan/App.xaml.cs:47",
-        "DocFileGan/MainWindow.xaml.cs:16",
-        "DocFileGanMCP/App.xaml.cs:45",
-        "DocFileGanMCP/App.xaml.cs:49",
-        "DocFileGanMCP/App.xaml.cs:63"
+        "DocFileGan/App.xaml.cs:64",
+        "DocFileGan/MainWindow.xaml.cs:86",
+        "DocFileGanMCP/App.xaml.cs:71",
+        "DocFileGanMCP/App.xaml.cs:76",
+        "DocFileGanMCP/App.xaml.cs:95",
+        "DocFileGanMCP/App.xaml.cs:102",
+        "DocFileGanMCP/App.xaml.cs:111",
+        "DocFileGanMCP/App.xaml.cs:129"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
@@ -36,23 +39,74 @@
     },
     "Open": {
       "englishMeaning": "Open",
-      "usage": "Tray action to open or reactivate the GUI",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Tray action to open or reactivate the GUI",
+      "usage": "Tray menu action to open or reactivate the GUI",
+      "location": "System tray context menu",
+      "context": "Opens the existing GUI window or launches a new one",
       "sourceEvidence": [
-        "DocFileGanMCP/App.xaml.cs:43"
+        "DocFileGanMCP/App.xaml.cs:67"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
       "sourceValueSha256": "3aa692fcaae417d44b41e4a0b7794cd62239768343a425c68887d6de0f45b13e"
     },
+    "OpenVaultFolder": {
+      "englishMeaning": "Open vault folder",
+      "usage": "Action to open the vault root directory in Explorer",
+      "location": "Main window header, settings dialog, and system tray menu",
+      "context": "Opens the configured vault directory (default %USERPROFILE%\\DocFileKuu)",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:88",
+        "DocFileGan/SettingsWindow.xaml.cs:19",
+        "DocFileGanMCP/App.xaml.cs:68"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "924561cb098e7a5e5d7fb5d38c3da9efdba20980c1819889bd5d1c15bdff9b92"
+    },
+    "OpenStagingFolder": {
+      "englishMeaning": "Open staging folder",
+      "usage": "Action to open the desktop staging directory in Explorer",
+      "location": "Main window header and system tray menu",
+      "context": "Opens the shared desktop DocFileKuu folder",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:89",
+        "DocFileGanMCP/App.xaml.cs:73"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "bbf32f51b4e11908c578d56d37dcd522a6899e0e8ebdc559efcbcc9ccb1d1807"
+    },
+    "VaultFolderOpened": {
+      "englishMeaning": "Opened the vault folder.",
+      "usage": "Confirmation message when the vault folder is opened",
+      "location": "Host reply and MCP response",
+      "context": "Returned after launching Explorer on the vault directory",
+      "sourceEvidence": [
+        "DocFileGanMCP/BackgroundHost.cs:247"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "9ac4b226dc11ce19af321f2093cc96a13e7d84190170fe538514a987b5781d54"
+    },
+    "StagingFolderOpened": {
+      "englishMeaning": "Opened the staging folder.",
+      "usage": "Confirmation message when the staging folder is opened",
+      "location": "Host reply",
+      "context": "Returned after launching Explorer on the staging directory",
+      "sourceEvidence": [
+        "DocFileGanMCP/BackgroundHost.cs:250"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "c1edaa4de4cf187429c65ef2b5c074459250c4c791543393b2bfe576c1460543"
+    },
     "Status": {
       "englishMeaning": "Status",
       "usage": "Tray action to display host diagnostics",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Tray action to display host diagnostics",
+      "location": "System tray context menu",
+      "context": "Shows JSON summary of host PID, paths, counts, and AI key configuration state",
       "sourceEvidence": [
-        "DocFileGanMCP/App.xaml.cs:44"
+        "DocFileGanMCP/App.xaml.cs:78"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
@@ -60,11 +114,12 @@
     },
     "AutoStart": {
       "englishMeaning": "Start at Windows sign-in",
-      "usage": "Tray checkbox controlling current-user startup registration",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Tray checkbox controlling current-user startup registration",
+      "usage": "Checkbox controlling current-user startup registration",
+      "location": "System tray menu and settings dialog",
+      "context": "Toggles HKCU Run registration for the resident host",
       "sourceEvidence": [
-        "DocFileGanMCP/App.xaml.cs:46"
+        "DocFileGan/SettingsWindow.xaml.cs:25",
+        "DocFileGanMCP/App.xaml.cs:98"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
@@ -72,11 +127,11 @@
     },
     "StopHost": {
       "englishMeaning": "Exit background host",
-      "usage": "Tray action ending the resident host; does not change sign-in startup",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Tray action ending the resident host; does not change sign-in startup",
+      "usage": "Tray action ending the resident host",
+      "location": "System tray context menu",
+      "context": "Stops the background host process without altering sign-in startup settings",
       "sourceEvidence": [
-        "DocFileGanMCP/App.xaml.cs:53"
+        "DocFileGanMCP/App.xaml.cs:107"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
@@ -85,11 +140,11 @@
     "HostReady": {
       "englishMeaning": "Background host: running",
       "usage": "Host connection status",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Host connection status",
+      "location": "Main window status badge and host status reply",
+      "context": "Indicates the resident background host is active",
       "sourceEvidence": [
-        "DocFileGan/MainWindow.xaml.cs:71",
-        "DocFileGanMCP/BackgroundHost.cs:20"
+        "DocFileGan/MainWindow.xaml.cs:87",
+        "DocFileGanMCP/BackgroundHost.cs:58"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
@@ -97,63 +152,220 @@
     },
     "HostStopped": {
       "englishMeaning": "Background host: stopped or unavailable",
-      "usage": "Disconnected GUI status; polling must not restart the host",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Disconnected GUI status; polling must not restart the host",
+      "usage": "Disconnected GUI status",
+      "location": "Main window status badge and host reply",
+      "context": "Shown when the background host is stopped; polling does not auto-restart it",
       "sourceEvidence": [
-        "DocFileGan/MainWindow.xaml.cs:75",
-        "DocFileGanMCP/BackgroundHost.cs:71",
-        "DocFileGanMCP/BackgroundHost.cs:137"
+        "DocFileGan/MainWindow.xaml.cs:191",
+        "DocFileGanMCP/BackgroundHost.cs:131",
+        "DocFileGanMCP/BackgroundHost.cs:244"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
       "sourceValueSha256": "bc0a826f8b0c25fb50c99530349dbca26dc2c800e618e01bbbe937a837991767"
     },
-    "NotImplemented": {
-      "englishMeaning": "Document monitoring, ingestion, classification and search are not implemented.",
-      "usage": "M1 scope notice on the GUI",
-      "location": "M1 host, GUI or launch reply",
-      "context": "M1 scope notice on the GUI",
-      "sourceEvidence": [
-        "DocFileGan/MainWindow.xaml.cs:17"
-      ],
-      "placeholders": [],
-      "notes": "Fixed UI text; never use the displayed value as a program key.",
-      "sourceValueSha256": "c2e0df5f4e19017be5acbdc1eb8c9a8959c59c6a2429c9b3b45da98f6102370a"
-    },
     "Reconnect": {
-      "englishMeaning": "Start or reconnect to background host",
-      "usage": "Explicit GUI action allowed to start the host",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Explicit GUI action allowed to start the host",
+      "englishMeaning": "Start or reconnect host",
+      "usage": "Explicit GUI action allowed to start and reconnect to the background host",
+      "location": "Main window top action bar",
+      "context": "Starts the resident host if stopped and registers the GUI process",
       "sourceEvidence": [
-        "DocFileGan/MainWindow.xaml.cs:18"
+        "DocFileGan/MainWindow.xaml.cs:92"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
       "sourceValueSha256": "eb74a610f2e685ece4035976940387795d6a776ab484f4779b65e7b6de4fcd56"
     },
     "NewWindow": {
-      "englishMeaning": "Open a new window",
-      "usage": "Label of the button that opens another main window",
-      "location": "Main window, below the reconnect button",
-      "context": "The new window uses the existing GUI process and has its own view state.",
+      "englishMeaning": "Open new window",
+      "usage": "Button opening an additional main window in the same GUI process",
+      "location": "Main window top action bar",
+      "context": "Ctrl+N invokes the same command; windows have independent search states",
       "sourceEvidence": [
-        "DocFileGan/MainWindow.xaml:19",
-        "DocFileGan/MainWindow.xaml.cs:19"
+        "DocFileGan/MainWindow.xaml.cs:90"
       ],
       "placeholders": [],
-      "notes": "Ctrl+N invokes the same command. The button label also provides its accessible name.",
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
       "sourceValueSha256": "022d8c0961ef99432ebfb782f24209b2e8ba9f45b61a4db4061e608fec7b859a"
+    },
+    "SettingsButton": {
+      "englishMeaning": "Settings",
+      "usage": "Button opening the settings dialog",
+      "location": "Main window top action bar",
+      "context": "Opens vault path and Gemini API configuration dialog",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:91"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "0d8619aae051ae343ea983e969d29b7bd7a618eb1b25a6c87c133c5e3ee25264"
+    },
+    "SettingsTitle": {
+      "englishMeaning": "DocFileKuu Settings",
+      "usage": "Title of the settings dialog",
+      "location": "Settings dialog window title and heading",
+      "context": "Configures vault path, Gemini model, DPAPI-protected API key, and auto-start",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:17"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "ce5579757088b396909b5d62f6e0b76441f622dcdd30baee0b46abc6736a9b89"
+    },
+    "SettingsSaved": {
+      "englishMeaning": "Settings have been saved.",
+      "usage": "Confirmation message when settings are updated",
+      "location": "Host reply and MCP configuration response",
+      "context": "Returned after persisting settings to %LOCALAPPDATA%\\DocFileKuu",
+      "sourceEvidence": [
+        "DocFileGanMCP/BackgroundHost.cs:255"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "a65cc259324e1dd55e8c3ad36572f2aaafd616abd292c6ead0d563a2134de46e"
+    },
+    "VaultPathLabel": {
+      "englishMeaning": "Vault folder path (default: %USERPROFILE%\\DocFileKuu)",
+      "usage": "Label for vault path input",
+      "location": "Settings dialog",
+      "context": "Specifies where files/, history/, and catalog.sqlite are stored",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:18"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "009827635b287b40fd60237cd2ebd67c2ba2d6c449b662b00e37c4616730397a"
+    },
+    "StagingPathLabel": {
+      "englishMeaning": "Desktop shared staging folder (ingestion and edit copies)",
+      "usage": "Label for read-only staging path display",
+      "location": "Settings dialog",
+      "context": "Displays the monitored Desktop\\DocFileKuu path",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:20"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "586443dcf59c9ae2d18b62bfaf810539af9563c80f34cf14beeffe81b603ba1f"
+    },
+    "GeminiModelLabel": {
+      "englishMeaning": "Gemini model name",
+      "usage": "Label for Gemini API model name input",
+      "location": "Settings dialog",
+      "context": "Model identifier sent to the Gemini API (e.g. gemini-2.5-flash)",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:21"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "f01d205d4b30389b03b7ab73055e397f09b815bea9a557f9ef5f335e4851a83a"
+    },
+    "ApiKeyConfiguredLabel": {
+      "englishMeaning": "Gemini API key: configured (DPAPI protected; enter a new key to overwrite)",
+      "usage": "Label indicating an API key is currently stored",
+      "location": "Settings dialog",
+      "context": "Never displays the actual secret value",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:22"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "ca3126c522124658a202fcb04c6be0679d687a74fc941b74f978ff1388b5b4c2"
+    },
+    "ApiKeyUnconfiguredLabel": {
+      "englishMeaning": "Gemini API key: not configured (required for AI-powered operations)",
+      "usage": "Label indicating no API key is configured",
+      "location": "Settings dialog",
+      "context": "Prompts the user to enter or import a Gemini API key",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:22"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "2de8acd2cda1f6c6ec0f935877af4cc6ba9cffbecd11ba0edf44a3ac42756516"
+    },
+    "ApiKeyFileSelectedFormat": {
+      "englishMeaning": "API key file selected: {0} (click Save to encrypt and store)",
+      "usage": "Status text after choosing a key text file",
+      "location": "Settings dialog",
+      "context": "{0} is the selected file basename",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:51"
+      ],
+      "placeholders": [
+        "{0}: selected file name"
+      ],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "906d63d2d386df63538f49457c23ad67eef52cc0016e5a9a99a957790906a9d6"
+    },
+    "ImportApiKeyFile": {
+      "englishMeaning": "Import API key from text file...",
+      "usage": "Button to choose a local text file containing the API key",
+      "location": "Settings dialog",
+      "context": "Imports the key into DPAPI storage on save without displaying its contents",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:23"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "31173a70f15f28701abbd885a02c6269c8806c4da2fc99c0feb5316c146c734f"
+    },
+    "ClearApiKeyLabel": {
+      "englishMeaning": "Remove stored API key",
+      "usage": "Checkbox to clear the stored API key",
+      "location": "Settings dialog",
+      "context": "Clears the encrypted API key when settings are saved",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:24"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "b82eca20c17a271de99a423ba716120c6bc865033fc304d01d4527f55d2e7415"
+    },
+    "SaveButton": {
+      "englishMeaning": "Save",
+      "usage": "Save button label",
+      "location": "Settings dialog",
+      "context": "Commits dialog changes",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:26"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "a3030bf8f16dc63c6b277564c68f78a3be5abe5f2907c51826dee7184ff793fd"
+    },
+    "CancelButton": {
+      "englishMeaning": "Cancel",
+      "usage": "Cancel button label",
+      "location": "Settings dialog",
+      "context": "Closes dialog without saving",
+      "sourceEvidence": [
+        "DocFileGan/SettingsWindow.xaml.cs:27"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "bca84ea5c65fee0eccd1f23a972b95cce908f83977c65b4e8b32ca72a772a9a5"
+    },
+    "CloseButton": {
+      "englishMeaning": "Close",
+      "usage": "Close button label",
+      "location": "History dialog",
+      "context": "Closes the version history window",
+      "sourceEvidence": [
+        "DocFileGan/HistoryWindow.xaml.cs:23"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "f6c244f98893cd951392f88864ef16a239999b2e95a6cebf5f6aa8d670460637"
     },
     "ExecutableMissing": {
       "englishMeaning": "Check the absolute path and existence of the executable.",
       "usage": "Executable validation error",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Executable validation error",
+      "location": "Process launch helper",
+      "context": "Shown when GUI or host executable path is missing",
       "sourceEvidence": [
-        "DocFileGan/Integration/Runtime.cs:49",
-        "DocFileGanMCP/DocFileKuuLauncher.cs:23"
+        "DocFileGan/Integration/Runtime.cs:91",
+        "DocFileGanMCP/DocFileKuuLauncher.cs:24"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
@@ -161,11 +373,11 @@
     },
     "StartupTimeout": {
       "englishMeaning": "No startup response was received within 15 seconds.",
-      "usage": "GUI activation startup deadline",
-      "location": "M1 host, GUI or launch reply",
-      "context": "GUI activation startup deadline",
+      "usage": "GUI activation startup deadline message",
+      "location": "Host GUI launcher",
+      "context": "Shown when the GUI pipe does not respond within 15 seconds",
       "sourceEvidence": [
-        "DocFileGanMCP/DocFileKuuLauncher.cs:45"
+        "DocFileGanMCP/DocFileKuuLauncher.cs:44"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
@@ -173,9 +385,9 @@
     },
     "Opened": {
       "englishMeaning": "The DocFileKuu window has been displayed.",
-      "usage": "Successful GUI activation reply returned through MCP",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Successful GUI activation reply returned through MCP",
+      "usage": "Successful GUI activation reply",
+      "location": "Window activation server and MCP reply",
+      "context": "Returned when open_docfilegan or new_docfilegan_window succeeds",
       "sourceEvidence": [
         "DocFileGan/Integration/WindowActivationServer.cs:28"
       ],
@@ -186,13 +398,14 @@
     "ProtocolError": {
       "englishMeaning": "Unsupported request or protocol version.",
       "usage": "IPC validation error",
-      "location": "M1 host, GUI or launch reply",
-      "context": "IPC validation error",
+      "location": "Pipe server and host reply",
+      "context": "Returned on invalid protocol version or unknown operation",
       "sourceEvidence": [
         "DocFileGan/Integration/WindowActivationServer.cs:28",
-        "DocFileGanMCP/BackgroundHost.cs:83",
-        "DocFileGanMCP/BackgroundHost.cs:131",
-        "DocFileGanMCP/BackgroundHost.cs:138"
+        "DocFileGanMCP/BackgroundHost.cs:148",
+        "DocFileGanMCP/BackgroundHost.cs:198",
+        "DocFileGanMCP/BackgroundHost.cs:333",
+        "DocFileGanMCP/DocFileKuuLauncher.cs:70"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
@@ -201,14 +414,19 @@
     "RequestFailed": {
       "englishMeaning": "The operation could not be completed. Check the status and executable paths.",
       "usage": "General user-visible operation failure",
-      "location": "M1 host, GUI or launch reply",
-      "context": "General user-visible operation failure",
+      "location": "GUI, tray, and host error replies",
+      "context": "Fallback failure message when an operation throws an error",
       "sourceEvidence": [
-        "DocFileGan/App.xaml.cs:47",
-        "DocFileGan/MainWindow.xaml.cs:24",
-        "DocFileGanMCP/App.xaml.cs:49",
-        "DocFileGanMCP/App.xaml.cs:63",
-        "DocFileGanMCP/BackgroundHost.cs:142"
+        "DocFileGan/App.xaml.cs:64",
+        "DocFileGan/Integration/WindowActivationServer.cs:28",
+        "DocFileGan/MainWindow.xaml.cs:900",
+        "DocFileGanMCP/App.xaml.cs:71",
+        "DocFileGanMCP/App.xaml.cs:76",
+        "DocFileGanMCP/App.xaml.cs:102",
+        "DocFileGanMCP/App.xaml.cs:129",
+        "DocFileGanMCP/BackgroundHost.cs:207",
+        "DocFileGanMCP/BackgroundHost.cs:214",
+        "DocFileGanMCP/DocFileKuuLauncher.cs:79"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
@@ -216,15 +434,650 @@
     },
     "AutoStartTooLong": {
       "englishMeaning": "The startup command is too long. Check the installation location.",
-      "usage": "Run registry command length limit",
-      "location": "M1 host, GUI or launch reply",
-      "context": "Run registry command length limit",
+      "usage": "Run registry command length limit message",
+      "location": "Background host auto-start registration",
+      "context": "Enforces the 260-character limit for HKCU Run",
       "sourceEvidence": [
-        "DocFileGanMCP/BackgroundHost.cs:55"
+        "DocFileGanMCP/BackgroundHost.cs:115"
       ],
       "placeholders": [],
       "notes": "Fixed UI text; never use the displayed value as a program key.",
       "sourceValueSha256": "b5cfcc4bb78ca4ab03ae214ca2539a36d41725f9e9f40bd5bc09b34ccebfce87"
+    },
+    "AiNotConfigured": {
+      "englishMeaning": "AI-powered operations are unavailable because the Gemini API key is not configured. Configure the key in Settings.",
+      "usage": "Error shown when an AI operation is attempted without an API key",
+      "location": "AI provider, staging status, and search notice banner",
+      "context": "Local DB browsing, filter clicks, and file operations remain available",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:215",
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:39",
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:146",
+        "DocFileGanMCP/Services/VaultManager.cs:403"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "4e7193d8ebdc8dec6ae15f093208064dc3b3347e09a449bf6991817194608f23"
+    },
+    "AiOfflineOrFailed": {
+      "englishMeaning": "Could not complete the AI operation because the app is offline or the AI API request failed.",
+      "usage": "Error shown when Gemini API HTTP call fails or times out",
+      "location": "AI provider, staging status, and search notice banner",
+      "context": "Local DB operations remain functional",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:216",
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:270",
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:284",
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:294"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "1b814b7f050f5a8653327faf83e3b9e2d876dc562504f16c6507e903a7ba557e"
+    },
+    "AiRequestFailed": {
+      "englishMeaning": "Failed to parse the AI response. Please try again.",
+      "usage": "Error shown when AI returns malformed JSON",
+      "location": "AI provider",
+      "context": "Keeps existing document or staging state intact",
+      "sourceEvidence": [
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:127",
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:136",
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:210",
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:220",
+        "DocFileGanMCP/Ai/GeminiAiProvider.cs:290"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "56d93321ce8d6066d73c42eb0b3fd0278ea8b2725f4e7e0110b2a05e1228a0bc"
+    },
+    "AiReadyShort": {
+      "englishMeaning": "AI ready",
+      "usage": "Short status badge indicating API key is configured",
+      "location": "Main window top status badge",
+      "context": "Embedded in HeaderStatusSummaryFormat",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:169"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "8849af5e1c3212a8f6400528d71f2f65954122544ee9d89d6db4157aad1631ed"
+    },
+    "AiUnconfiguredShort": {
+      "englishMeaning": "AI unconfigured",
+      "usage": "Short status badge indicating API key is missing",
+      "location": "Main window top status badge",
+      "context": "Embedded in HeaderStatusSummaryFormat",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:169"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "d3c628f3fa883f4d47ff9805f4b0a6cf7383db1947d32bd58d41fbd3e325717c"
+    },
+    "HeaderStatusSummaryFormat": {
+      "englishMeaning": "Host running  |  Documents: {0}  |  {1}",
+      "usage": "Header status summary format",
+      "location": "Main window top status badge",
+      "context": "{0} is document count, {1} is AI configuration status text",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:170"
+      ],
+      "placeholders": [
+        "{0}: total document count",
+        "{1}: AI short status"
+      ],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "ab71e31e4de803963f2e4950d124cc63ed69aee6e689f103db8f5009958b81bc"
+    },
+    "TabSearch": {
+      "englishMeaning": "Unified Search",
+      "usage": "Tab header for unified search view",
+      "location": "Main window tab control",
+      "context": "Primary view for searching, browsing, and grouping documents",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:94"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "20a348c2ab7defdf41211495d73afe730d7cbd50606de945f37a978b66853690"
+    },
+    "TabStaging": {
+      "englishMeaning": "Staging & Edits",
+      "usage": "Tab header for staging and active edit copies",
+      "location": "Main window tab control",
+      "context": "Displays items detected in Desktop\\DocFileKuu",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:95",
+        "DocFileGan/MainWindow.xaml.cs:172",
+        "DocFileGan/MainWindow.xaml.cs:173"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "375c697d2efa87ccd142d17452b9fd997fc54d0a8a911939502ffe430adfe05d"
+    },
+    "ResetSearchButton": {
+      "englishMeaning": "Reset",
+      "usage": "Button clearing all search inputs and active filters",
+      "location": "Unified search tab",
+      "context": "Resets query text, chips, and time slider to initial view",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:96"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "d406ecd5e907d09f8fe1c40ae005da6b50aa28d7885e79a969d94e3b5c6f6ce6"
+    },
+    "TimeFilterLabel": {
+      "englishMeaning": "Filter by time slider",
+      "usage": "Checkbox enabling the time range sliders",
+      "location": "Unified search tab",
+      "context": "Filters documents and candidate categories to the selected date range",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:97"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "3869422203e55b83b11dbf17295c11f7b56dd6f8b2d91fc674c1a3d544707015"
+    },
+    "AllPeriodsLabel": {
+      "englishMeaning": "All periods",
+      "usage": "Label shown when time slider filter is disabled",
+      "location": "Unified search tab",
+      "context": "Indicates no date range restriction is active",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:98",
+        "DocFileGan/MainWindow.xaml.cs:394",
+        "DocFileGan/MainWindow.xaml.cs:398"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "0fac4b1a23b97d1357814738986812eb71cac91afacbf02a242162121f6cfa9b"
+    },
+    "ChipRecent": {
+      "englishMeaning": "Recent",
+      "usage": "Natural time preset chip for recent documents",
+      "location": "Unified search option chips",
+      "context": "Filters to recently updated documents",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:323",
+        "DocFileGanMCP/Persistence/VaultDatabase.Search.cs:402"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "997a5e6e513f2a90797b2637632338f6e8c1668100cd1337bdcf3ee6f7d0a5fb"
+    },
+    "ChipSlightlyAgo": {
+      "englishMeaning": "A while ago",
+      "usage": "Natural time preset chip for slightly older documents",
+      "location": "Unified search option chips",
+      "context": "Filters to documents from a slightly earlier window",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:323",
+        "DocFileGanMCP/Persistence/VaultDatabase.Search.cs:404"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "6af6fee619f322b21496b97b233926f7acb674379d3fb5e16578548a0139df14"
+    },
+    "DocumentCandidatesHeading": {
+      "englishMeaning": "Document Candidates",
+      "usage": "Section heading above the document cards list",
+      "location": "Unified search tab",
+      "context": "Initial static label before count loads",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:99"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "b96f373a1aca5c338ce4a22136aee5c9031ea70d3e80ebcb7cf302091761d570"
+    },
+    "DocumentCandidatesCountFormat": {
+      "englishMeaning": "Document Candidates ({0})",
+      "usage": "Section heading with matching document count",
+      "location": "Unified search tab",
+      "context": "{0} is the total number of matching independent documents",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:335"
+      ],
+      "placeholders": [
+        "{0}: matching document count"
+      ],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "0f9bc9f9c1942dcebe12e1e921e9a3fa0e63c6b5395fd667a391ac7a4bc2abae"
+    },
+    "GroupSelectedButton": {
+      "englishMeaning": "Group selected documents",
+      "usage": "Button creating an equal peer group from Ctrl-selected documents",
+      "location": "Unified search tab",
+      "context": "Enabled when 2 or more documents are selected (F-04)",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:100"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "8e91dc026127855db558f0e598f881fc68eb3b29180aa3817071cd5ca320d2cc"
+    },
+    "AttachableFilesHeading": {
+      "englishMeaning": "Attachable files in staging (drag onto a document card to attach)",
+      "usage": "Heading for the bottom unassigned non-document strip",
+      "location": "Unified search tab bottom strip",
+      "context": "Lists unassigned non-documents currently in Desktop\\DocFileKuu (Section 9.3)",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:101"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "26e22c4608bf2385b0d59c25a01d7b82edd96065b3d7111ba9ed1db8308336d2"
+    },
+    "NextStepButton": {
+      "englishMeaning": "Next",
+      "usage": "Primary bottom button applying language/chip conditions and regenerating next options",
+      "location": "Bottom of unified search tab",
+      "context": "Handles language-only, options-only, and combined search progression (F-37, F-38)",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:102"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "9eccdca31ee358be4b8a4273b3fca9ed36012d62c8e754eccf25ca247c25bf62"
+    },
+    "OpenAction": {
+      "englishMeaning": "Open",
+      "usage": "Button on document/attachment/group row to open via staging edit copy",
+      "location": "Document card in unified search tab",
+      "context": "Creates or reuses an edit copy in Desktop\\DocFileKuu and opens it",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:361",
+        "DocFileGan/MainWindow.xaml.cs:367",
+        "DocFileGan/MainWindow.xaml.cs:376"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "3aa692fcaae417d44b41e4a0b7794cd62239768343a425c68887d6de0f45b13e"
+    },
+    "HistoryAction": {
+      "englishMeaning": "History",
+      "usage": "Button opening past versions dialog for a document",
+      "location": "Document card in unified search tab",
+      "context": "Opens HistoryWindow for version preview or restoration",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:377"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "94b842360f3f9a39e489e10fd8cd347dbd8e117a537d183616934b484c93c91d"
+    },
+    "SaveMetadataAction": {
+      "englishMeaning": "Save text",
+      "usage": "Button saving human-edited heading and summary on a document card",
+      "location": "Document card in unified search tab",
+      "context": "Marks heading and summary as human-authored so AI will not overwrite them",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:378"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "d4ebbe73f06c461d9cbcb9a673f573ecb059cd2de50748d6652b9114d81597fc"
+    },
+    "AddCategoryAction": {
+      "englishMeaning": "Add tag",
+      "usage": "Button adding a human-specified flat category to a document",
+      "location": "Document card in unified search tab",
+      "context": "Adds a flat category relation with human priority",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:379"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "e64aa2c605b6591bca0b4c167f89c8314b2261212c936188bd041c65695cf55f"
+    },
+    "EditingBadge": {
+      "englishMeaning": "Editing in staging",
+      "usage": "Badge shown when a document currently has an active edit copy in staging",
+      "location": "Document card metadata line",
+      "context": "Indicates an uncommitted edit session exists in Desktop\\DocFileKuu",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:343"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "f55acce011a6df8d9b5429a763c318c6150e30d0e092256d118557bff3ad6e63"
+    },
+    "SourceHumanShort": {
+      "englishMeaning": "User",
+      "usage": "Short indicator for human-authored classification",
+      "location": "Classification badge on document card",
+      "context": "Distinguishes human edits from AI classifications",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:347"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "50f5d65d57290f7542201743eb314ab3440188a934e8ee36a4b4b41933c840f0"
+    },
+    "SourceAiShort": {
+      "englishMeaning": "AI",
+      "usage": "Short indicator for AI-generated classification",
+      "location": "Classification badge on document card",
+      "context": "Distinguishes AI classifications from human edits",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:347"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "11fb682be0a0233d5fb899721ecfc1827d20f0d2ff2e093310efa61efca8af1c"
+    },
+    "GroupPeerFormat": {
+      "englishMeaning": "Related document: {0} ({1})",
+      "usage": "Display format for an equal peer document in a group",
+      "location": "Document card group members list",
+      "context": "{0} is peer heading, {1} is file extension",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:360"
+      ],
+      "placeholders": [
+        "{0}: peer document heading",
+        "{1}: peer file extension"
+      ],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "49efa1600e83cb12ffdf496b277081a8b08ec0d4926c15aca6f2b47045ec1725"
+    },
+    "LeaveGroupAction": {
+      "englishMeaning": "Ungroup",
+      "usage": "Button removing a document from its related document group",
+      "location": "Document card group members list",
+      "context": "Removes group membership without deleting the document itself (F-06)",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:362"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "bada2c324139ef2fe3a8ea6f94756d7d7d1d45472b5f99d5c57acff4bd5a2a91"
+    },
+    "AttachmentItemFormat": {
+      "englishMeaning": "Attachment: {0} ({1})",
+      "usage": "Display format for an attached file under a parent document",
+      "location": "Document card attachments list",
+      "context": "{0} is attachment heading, {1} is file name",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:366"
+      ],
+      "placeholders": [
+        "{0}: attachment heading",
+        "{1}: attachment file name"
+      ],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "b75e63375c18423b3f9ff5af2716234a70efeb8ed854ff28fc83c845ebc07e4c"
+    },
+    "DetachToStagingAction": {
+      "englishMeaning": "Detach to staging",
+      "usage": "Button detaching an attachment and returning non-documents to Desktop\\DocFileKuu",
+      "location": "Document card attachments list",
+      "context": "Implements Section 9.3 attachment removal",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:368"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "a93cf5402ad476dcf70921ecb9de3b1cee8868ea91ce00bf1aedcf304e056a15"
+    },
+    "StagingGuideNotice": {
+      "englishMeaning": "Files in Desktop\\DocFileKuu are analyzed automatically. Drop non-documents onto a document to attach, or drop documents together to group.",
+      "usage": "Instructional guide text at top of staging tab",
+      "location": "Staging tab header",
+      "context": "Explains drag-and-drop semantics and OK confirmation",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:104"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "d77009aef8693051cad6ca05722a26db7c107b198f5ad1ef8fb5ba6dd4218679"
+    },
+    "RefreshStagingButton": {
+      "englishMeaning": "Rescan",
+      "usage": "Button triggering an immediate rescan of the staging folder",
+      "location": "Staging tab action bar",
+      "context": "Refreshes staging items list",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:105"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "fbaffb8cda7b7c0412b51613a4bae2dd9aa633c79c383837d70316cb64d8d46e"
+    },
+    "RetryAiAnalysisButton": {
+      "englishMeaning": "Retry AI analysis",
+      "usage": "Button retrying Gemini AI analysis on pending/failed staging items",
+      "location": "Staging tab action bar",
+      "context": "Runs AI analysis when API key and network are available",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:106"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "c154833d910befedb0c13efc97db8b133f647e762ab68592266288f625340b95"
+    },
+    "CommitOkButton": {
+      "englishMeaning": "OK (Commit to Vault & Clean Up)",
+      "usage": "Primary confirmation button on the staging view",
+      "location": "Bottom of staging tab",
+      "context": "Saves ready documents/edits/attachments to the vault and cleans up processed staging files",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:107"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "3e746b63d1b73f26b82397bc636f9e1dcfbf24385c0eb9ead433505df8219d9e"
+    },
+    "StagingKindEditCopy": {
+      "englishMeaning": "Edit copy of existing document",
+      "usage": "Type badge for an active edit copy in staging",
+      "location": "Staging item card",
+      "context": "Linked to an existing vault document ID",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:207"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "3e911b5c01627aa0e80bad06a6c2876611c36d71a7781f1a89a009069458400f"
+    },
+    "StagingKindFolderZip": {
+      "englishMeaning": "Companion folder (ZIP attachment)",
+      "usage": "Type badge for a folder in staging",
+      "location": "Staging item card",
+      "context": "Compressed into a single ZIP attachment upon commit when assigned to a document",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:208"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "d9c94db2559ea82104c911942d3e10637a957cdcb5740a2502247475318c1638"
+    },
+    "StagingKindDocument": {
+      "englishMeaning": "Independent document",
+      "usage": "Type badge for a document candidate in staging",
+      "location": "Staging item card",
+      "context": "Can be registered directly without specifying a parent document",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:209"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "41051f5e16a1f4a5fbf6f27fb88c0426dcdf298b7df9ee91d67110666081e15a"
+    },
+    "StagingKindNonDocument": {
+      "englishMeaning": "Non-document (attachment required)",
+      "usage": "Type badge for a non-document file in staging",
+      "location": "Staging item card",
+      "context": "Remains in staging on OK unless attached to a parent document",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:209"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "19197d70e3807e57f6076333632d6cb2c35fa994bdf95aafb1f32a165c9173aa"
+    },
+    "AnalysisRunning": {
+      "englishMeaning": "Analyzing with AI...",
+      "usage": "Status text while Gemini API analysis is in progress",
+      "location": "Staging item card",
+      "context": "Shown while extraction and AI classification are running",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:213"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "6be485ce4be0a2d2fd91d4c0a5bc258b15ee2114b928e3bcecd1d1328b177d47"
+    },
+    "AnalysisCompleted": {
+      "englishMeaning": "Analysis complete (editable)",
+      "usage": "Status text when AI analysis succeeded",
+      "location": "Staging item card",
+      "context": "User edits take priority over AI values",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:214"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "7c2d9be3249d803e2d4c0cea7ac55d773067a216724e847348c2e4bd8fa4be34"
+    },
+    "AnalysisPending": {
+      "englishMeaning": "Pending analysis",
+      "usage": "Status text before AI analysis starts",
+      "location": "Staging item card",
+      "context": "Queued for automatic analysis",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:217"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "a77a4eedef8298784bbdf1f88d3a9c2f94e10a06995922e465c06a10882a52f3"
+    },
+    "TreatAsDocumentCheck": {
+      "englishMeaning": "Treat as document",
+      "usage": "Checkbox toggling whether a staging file is treated as a document or non-document",
+      "location": "Staging item card",
+      "context": "Allows human override of AI document/non-document judgment",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:247"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "3e7e927ade1e01079316c40bae561ecb027366ff2115c6aa2e8ebf1739e9c8cc"
+    },
+    "StagingAttachedToFormat": {
+      "englishMeaning": "Assigned as attachment to: {0}",
+      "usage": "Status line when a staging item has an assigned parent target",
+      "location": "Staging item card",
+      "context": "{0} is target parent staging or document ID",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:224"
+      ],
+      "placeholders": [
+        "{0}: target parent ID"
+      ],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "461f45b9d088cc02c5a460dd7db52c5f8e924d223a961dc180b19e9a3b3b6383"
+    },
+    "StagingGroupedWithFormat": {
+      "englishMeaning": "Queued for related document group: {0}",
+      "usage": "Status line when a staging document is paired into a pending peer group",
+      "location": "Staging item card",
+      "context": "{0} is pending group identifier",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:229"
+      ],
+      "placeholders": [
+        "{0}: pending group key"
+      ],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "a18bb5f05ca54b4a85537aa48102433029e468aef95f6021ea48458a783a0ec9"
+    },
+    "NonDocUnassignedNotice": {
+      "englishMeaning": "Attachment target unassigned (drop onto a document card; stays in staging if OK is pressed unassigned)",
+      "usage": "Notice shown on unassigned non-documents in staging",
+      "location": "Staging item card",
+      "context": "Implements Section 7.2 #8 and 7.4",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:234"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "3f46fb8b90599ec28451845b1b3a55223153d12c669c54231d7819e2c107344e"
+    },
+    "StagingDragHint": {
+      "englishMeaning": "Drop onto another document card to form an equal related document group",
+      "usage": "Hint shown on unassigned independent document drafts in staging",
+      "location": "Staging item card",
+      "context": "Explains document-to-document drag behavior",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:238"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "a897c4582ef6afae4cd41594daac02b01552aa8a6c79133a43241c3c5de7ad92"
+    },
+    "ClearRelationButton": {
+      "englishMeaning": "Clear link",
+      "usage": "Button clearing pending attachment or group assignment on a staging card",
+      "location": "Staging item card",
+      "context": "Resets TargetParentId and PendingGroupKey",
+      "sourceEvidence": [
+        "DocFileGan/MainWindow.xaml.cs:251"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "14ce90be19398446e727bef6450c26cd8c2c5fd9ce24f6af283b900aae6ec7f9"
+    },
+    "HistoryWindowTitle": {
+      "englishMeaning": "Version History & Restore",
+      "usage": "Title of the version history dialog",
+      "location": "History dialog window title",
+      "context": "Implements Section 9.4",
+      "sourceEvidence": [
+        "DocFileGan/HistoryWindow.xaml.cs:19"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "55bbf1d6159da9be857631576a863e945d2db7512f6da0b3dd12a0ea5ee2932d"
+    },
+    "HistoryHeadingFormat": {
+      "englishMeaning": "Version history: {0}",
+      "usage": "Heading format in version history dialog",
+      "location": "History dialog",
+      "context": "{0} is the document heading",
+      "sourceEvidence": [
+        "DocFileGan/HistoryWindow.xaml.cs:20"
+      ],
+      "placeholders": [
+        "{0}: document heading"
+      ],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "64bda7cab1a8c93e2af2571af425ad32136e9d551fead555b97b5f066f0b55d6"
+    },
+    "PreviewVersionCopyButton": {
+      "englishMeaning": "Open preview copy",
+      "usage": "Button opening a read-only preview copy of the selected past version",
+      "location": "History dialog",
+      "context": "Never overwrites stored history files",
+      "sourceEvidence": [
+        "DocFileGan/HistoryWindow.xaml.cs:21"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "b971068b11d871870f5d8253a53f43c75c933ad5ad4e6b82cbc63a7c04e49edc"
+    },
+    "RestoreVersionButton": {
+      "englishMeaning": "Restore as new current version",
+      "usage": "Button restoring the selected past version as a new latest version",
+      "location": "History dialog",
+      "context": "Preserves existing history entries and increments current version number",
+      "sourceEvidence": [
+        "DocFileGan/HistoryWindow.xaml.cs:22"
+      ],
+      "placeholders": [],
+      "notes": "Fixed UI text; never use the displayed value as a program key.",
+      "sourceValueSha256": "d5c4801878208a1bd987845cd079aeced492773e8f12ac659efe635c3584a19c"
     }
   }
 }

@@ -11,12 +11,13 @@ internal sealed class DocFileKuuLauncher(RuntimeOptions options)
 {
     private readonly SemaphoreSlim launchGate = new(1, 1);
 
-    public async Task<OpenReply> OpenAsync(CancellationToken cancellationToken, bool newWindow = false)
+    public async Task<OpenReply> OpenAsync(CancellationToken cancellationToken, bool newWindow = false, bool focusStaging = false)
     {
         await launchGate.WaitAsync(cancellationToken);
         try
         {
-            var request = newWindow ? LaunchProtocol.NewWindowRequest : LaunchProtocol.OpenRequest;
+            var request = newWindow ? LaunchProtocol.NewWindowRequest :
+                focusStaging ? LaunchProtocol.OpenStagingRequest : LaunchProtocol.OpenRequest;
             var existing = await TrySendAsync(request, 350, cancellationToken);
             if (existing is not null) return existing;
             if (!Path.IsPathFullyQualified(options.AppPath) || !File.Exists(options.AppPath))
@@ -28,11 +29,9 @@ internal sealed class DocFileKuuLauncher(RuntimeOptions options)
             {
                 while (true)
                 {
-                    var reply = await TrySendAsync(LaunchProtocol.OpenRequest, 500, startupTimeout.Token);
+                    var reply = await TrySendAsync(focusStaging ? LaunchProtocol.OpenStagingRequest : LaunchProtocol.OpenRequest, 500, startupTimeout.Token);
                     if (reply is not null)
                     {
-                        // Normal startup opens the first window. A competing direct launch
-                        // may have won the GUI mutex, in which case it must handle the new request.
                         if (!newWindow || reply.ProcessId == process?.Id) return reply;
                         var created = await TrySendAsync(request, 500, startupTimeout.Token);
                         if (created is not null) return created;
@@ -48,10 +47,9 @@ internal sealed class DocFileKuuLauncher(RuntimeOptions options)
         finally { launchGate.Release(); }
     }
 
-    private static async Task<OpenReply?> TrySendAsync(string request, int connectTimeoutMs,
-        CancellationToken cancellationToken)
+    private async Task<OpenReply?> TrySendAsync(string request, int connectTimeoutMs, CancellationToken cancellationToken)
     {
-        using var pipe = new NamedPipeClientStream(".", LaunchProtocol.PipeName,
+        using var pipe = new NamedPipeClientStream(".", LaunchProtocol.PipeNameFor(options.ScopeKey),
             PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
         try
         {
@@ -59,8 +57,6 @@ internal sealed class DocFileKuuLauncher(RuntimeOptions options)
         }
         catch (TimeoutException) { return null; }
 
-        // Once sent, a request may already have opened a window even if its reply is lost.
-        // Retry connection attempts only, never replay a submitted request.
         using var responseDeadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         responseDeadline.CancelAfter(TimeSpan.FromSeconds(5));
         try

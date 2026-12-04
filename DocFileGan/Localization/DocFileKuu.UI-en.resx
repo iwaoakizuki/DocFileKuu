@@ -7,7 +7,7 @@
     <value>2.0</value>
   </resheader>
   <metadata name="DocFileKuu.TargetVersion">
-    <value>0.1.0</value>
+    <value>0.2.0</value>
   </metadata>
   <metadata name="DocFileKuu.ResourceSchemaVersion">
     <value>1</value>
@@ -17,6 +17,18 @@
   </data>
   <data name="Open" xml:space="preserve">
     <value>Open</value>
+  </data>
+  <data name="OpenVaultFolder" xml:space="preserve">
+    <value>Open vault folder</value>
+  </data>
+  <data name="OpenStagingFolder" xml:space="preserve">
+    <value>Open staging folder</value>
+  </data>
+  <data name="VaultFolderOpened" xml:space="preserve">
+    <value>Opened the vault folder.</value>
+  </data>
+  <data name="StagingFolderOpened" xml:space="preserve">
+    <value>Opened the staging folder.</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
@@ -33,14 +45,53 @@
   <data name="HostStopped" xml:space="preserve">
     <value>Background host: stopped or unavailable</value>
   </data>
-  <data name="NotImplemented" xml:space="preserve">
-    <value>Document monitoring, ingestion, classification and search are not implemented.</value>
-  </data>
   <data name="Reconnect" xml:space="preserve">
-    <value>Start or reconnect to background host</value>
+    <value>Start or reconnect host</value>
   </data>
   <data name="NewWindow" xml:space="preserve">
-    <value>Open a new window</value>
+    <value>Open new window</value>
+  </data>
+  <data name="SettingsButton" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>DocFileKuu Settings</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>Settings have been saved.</value>
+  </data>
+  <data name="VaultPathLabel" xml:space="preserve">
+    <value>Vault folder path (default: %USERPROFILE%\DocFileKuu)</value>
+  </data>
+  <data name="StagingPathLabel" xml:space="preserve">
+    <value>Desktop shared staging folder (ingestion and edit copies)</value>
+  </data>
+  <data name="GeminiModelLabel" xml:space="preserve">
+    <value>Gemini model name</value>
+  </data>
+  <data name="ApiKeyConfiguredLabel" xml:space="preserve">
+    <value>Gemini API key: configured (DPAPI protected; enter a new key to overwrite)</value>
+  </data>
+  <data name="ApiKeyUnconfiguredLabel" xml:space="preserve">
+    <value>Gemini API key: not configured (required for AI-powered operations)</value>
+  </data>
+  <data name="ApiKeyFileSelectedFormat" xml:space="preserve">
+    <value>API key file selected: {0} (click Save to encrypt and store)</value>
+  </data>
+  <data name="ImportApiKeyFile" xml:space="preserve">
+    <value>Import API key from text file...</value>
+  </data>
+  <data name="ClearApiKeyLabel" xml:space="preserve">
+    <value>Remove stored API key</value>
+  </data>
+  <data name="SaveButton" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Close</value>
   </data>
   <data name="ExecutableMissing" xml:space="preserve">
     <value>Check the absolute path and existence of the executable.</value>
@@ -59,5 +110,155 @@
   </data>
   <data name="AutoStartTooLong" xml:space="preserve">
     <value>The startup command is too long. Check the installation location.</value>
+  </data>
+  <data name="AiNotConfigured" xml:space="preserve">
+    <value>AI-powered operations are unavailable because the Gemini API key is not configured. Configure the key in Settings.</value>
+  </data>
+  <data name="AiOfflineOrFailed" xml:space="preserve">
+    <value>Could not complete the AI operation because the app is offline or the AI API request failed.</value>
+  </data>
+  <data name="AiRequestFailed" xml:space="preserve">
+    <value>Failed to parse the AI response. Please try again.</value>
+  </data>
+  <data name="AiReadyShort" xml:space="preserve">
+    <value>AI ready</value>
+  </data>
+  <data name="AiUnconfiguredShort" xml:space="preserve">
+    <value>AI unconfigured</value>
+  </data>
+  <data name="HeaderStatusSummaryFormat" xml:space="preserve">
+    <value>Host running  |  Documents: {0}  |  {1}</value>
+  </data>
+  <data name="TabSearch" xml:space="preserve">
+    <value>Unified Search</value>
+  </data>
+  <data name="TabStaging" xml:space="preserve">
+    <value>Staging &amp; Edits</value>
+  </data>
+  <data name="ResetSearchButton" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="TimeFilterLabel" xml:space="preserve">
+    <value>Filter by time slider</value>
+  </data>
+  <data name="AllPeriodsLabel" xml:space="preserve">
+    <value>All periods</value>
+  </data>
+  <data name="ChipRecent" xml:space="preserve">
+    <value>Recent</value>
+  </data>
+  <data name="ChipSlightlyAgo" xml:space="preserve">
+    <value>A while ago</value>
+  </data>
+  <data name="DocumentCandidatesHeading" xml:space="preserve">
+    <value>Document Candidates</value>
+  </data>
+  <data name="DocumentCandidatesCountFormat" xml:space="preserve">
+    <value>Document Candidates ({0})</value>
+  </data>
+  <data name="GroupSelectedButton" xml:space="preserve">
+    <value>Group selected documents</value>
+  </data>
+  <data name="AttachableFilesHeading" xml:space="preserve">
+    <value>Attachable files in staging (drag onto a document card to attach)</value>
+  </data>
+  <data name="NextStepButton" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="OpenAction" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="HistoryAction" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="SaveMetadataAction" xml:space="preserve">
+    <value>Save text</value>
+  </data>
+  <data name="AddCategoryAction" xml:space="preserve">
+    <value>Add tag</value>
+  </data>
+  <data name="EditingBadge" xml:space="preserve">
+    <value>Editing in staging</value>
+  </data>
+  <data name="SourceHumanShort" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="SourceAiShort" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="GroupPeerFormat" xml:space="preserve">
+    <value>Related document: {0} ({1})</value>
+  </data>
+  <data name="LeaveGroupAction" xml:space="preserve">
+    <value>Ungroup</value>
+  </data>
+  <data name="AttachmentItemFormat" xml:space="preserve">
+    <value>Attachment: {0} ({1})</value>
+  </data>
+  <data name="DetachToStagingAction" xml:space="preserve">
+    <value>Detach to staging</value>
+  </data>
+  <data name="StagingGuideNotice" xml:space="preserve">
+    <value>Files in Desktop\DocFileKuu are analyzed automatically. Drop non-documents onto a document to attach, or drop documents together to group.</value>
+  </data>
+  <data name="RefreshStagingButton" xml:space="preserve">
+    <value>Rescan</value>
+  </data>
+  <data name="RetryAiAnalysisButton" xml:space="preserve">
+    <value>Retry AI analysis</value>
+  </data>
+  <data name="CommitOkButton" xml:space="preserve">
+    <value>OK (Commit to Vault &amp; Clean Up)</value>
+  </data>
+  <data name="StagingKindEditCopy" xml:space="preserve">
+    <value>Edit copy of existing document</value>
+  </data>
+  <data name="StagingKindFolderZip" xml:space="preserve">
+    <value>Companion folder (ZIP attachment)</value>
+  </data>
+  <data name="StagingKindDocument" xml:space="preserve">
+    <value>Independent document</value>
+  </data>
+  <data name="StagingKindNonDocument" xml:space="preserve">
+    <value>Non-document (attachment required)</value>
+  </data>
+  <data name="AnalysisRunning" xml:space="preserve">
+    <value>Analyzing with AI...</value>
+  </data>
+  <data name="AnalysisCompleted" xml:space="preserve">
+    <value>Analysis complete (editable)</value>
+  </data>
+  <data name="AnalysisPending" xml:space="preserve">
+    <value>Pending analysis</value>
+  </data>
+  <data name="TreatAsDocumentCheck" xml:space="preserve">
+    <value>Treat as document</value>
+  </data>
+  <data name="StagingAttachedToFormat" xml:space="preserve">
+    <value>Assigned as attachment to: {0}</value>
+  </data>
+  <data name="StagingGroupedWithFormat" xml:space="preserve">
+    <value>Queued for related document group: {0}</value>
+  </data>
+  <data name="NonDocUnassignedNotice" xml:space="preserve">
+    <value>Attachment target unassigned (drop onto a document card; stays in staging if OK is pressed unassigned)</value>
+  </data>
+  <data name="StagingDragHint" xml:space="preserve">
+    <value>Drop onto another document card to form an equal related document group</value>
+  </data>
+  <data name="ClearRelationButton" xml:space="preserve">
+    <value>Clear link</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Version History &amp; Restore</value>
+  </data>
+  <data name="HistoryHeadingFormat" xml:space="preserve">
+    <value>Version history: {0}</value>
+  </data>
+  <data name="PreviewVersionCopyButton" xml:space="preserve">
+    <value>Open preview copy</value>
+  </data>
+  <data name="RestoreVersionButton" xml:space="preserve">
+    <value>Restore as new current version</value>
   </data>
 </root>

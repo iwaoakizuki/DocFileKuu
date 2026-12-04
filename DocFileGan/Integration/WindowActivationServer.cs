@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace DocFileKuu.Integration;
 
-internal sealed class WindowActivationServer
+internal sealed class WindowActivationServer(string scopeKey = "")
 {
     public async Task RunAsync(Func<string, CancellationToken, Task<bool>> showWindow, CancellationToken cancellationToken)
     {
@@ -13,7 +13,7 @@ internal sealed class WindowActivationServer
         {
             try
             {
-                using var pipe = new NamedPipeServerStream(LaunchProtocol.PipeName,
+                using var pipe = new NamedPipeServerStream(LaunchProtocol.PipeNameFor(scopeKey),
                     PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
                     PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
                 await pipe.WaitForConnectionAsync(cancellationToken).ConfigureAwait(false);
@@ -22,7 +22,7 @@ internal sealed class WindowActivationServer
                 using var reader = new StreamReader(pipe, Encoding.UTF8, false, 1024, true);
                 using var writer = new StreamWriter(pipe, new UTF8Encoding(false), 1024, true) { AutoFlush = true };
                 var request = await HostProtocol.ReadLineAsync(reader, timeout.Token).ConfigureAwait(false);
-                var valid = request is LaunchProtocol.OpenRequest or LaunchProtocol.NewWindowRequest;
+                var valid = request is LaunchProtocol.OpenRequest or LaunchProtocol.NewWindowRequest or LaunchProtocol.OpenStagingRequest;
                 var shown = valid && await showWindow(request, timeout.Token).ConfigureAwait(false);
                 var reply = new OpenReply(shown, Environment.ProcessId,
                     UiText.Get(!valid ? "ProtocolError" : shown ? "Opened" : "RequestFailed"));

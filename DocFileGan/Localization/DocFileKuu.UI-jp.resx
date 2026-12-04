@@ -7,7 +7,7 @@
     <value>2.0</value>
   </resheader>
   <metadata name="DocFileKuu.TargetVersion">
-    <value>0.1.0</value>
+    <value>0.2.0</value>
   </metadata>
   <metadata name="DocFileKuu.ResourceSchemaVersion">
     <value>1</value>
@@ -17,6 +17,18 @@
   </data>
   <data name="Open" xml:space="preserve">
     <value>開く</value>
+  </data>
+  <data name="OpenVaultFolder" xml:space="preserve">
+    <value>書庫フォルダーを開く</value>
+  </data>
+  <data name="OpenStagingFolder" xml:space="preserve">
+    <value>入口フォルダーを開く</value>
+  </data>
+  <data name="VaultFolderOpened" xml:space="preserve">
+    <value>書庫フォルダーを開きました。</value>
+  </data>
+  <data name="StagingFolderOpened" xml:space="preserve">
+    <value>入口フォルダーを開きました。</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>状態</value>
@@ -33,14 +45,53 @@
   <data name="HostStopped" xml:space="preserve">
     <value>常駐管理：停止中、または接続できません</value>
   </data>
-  <data name="NotImplemented" xml:space="preserve">
-    <value>文書の監視・取り込み・分類・検索は未実装です。</value>
-  </data>
   <data name="Reconnect" xml:space="preserve">
     <value>常駐管理を起動・再接続</value>
   </data>
   <data name="NewWindow" xml:space="preserve">
     <value>新しいウィンドウを開く</value>
+  </data>
+  <data name="SettingsButton" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>DocFileKuu 設定</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>設定を保存しました。</value>
+  </data>
+  <data name="VaultPathLabel" xml:space="preserve">
+    <value>書庫フォルダーのパス（既定：%USERPROFILE%\DocFileKuu）</value>
+  </data>
+  <data name="StagingPathLabel" xml:space="preserve">
+    <value>デスクトップ共用フォルダー（入口・編集コピー兼用）</value>
+  </data>
+  <data name="GeminiModelLabel" xml:space="preserve">
+    <value>Gemini モデル名</value>
+  </data>
+  <data name="ApiKeyConfiguredLabel" xml:space="preserve">
+    <value>Gemini APIキー：設定済み（DPAPI保護保存・新しいキーを入力すると上書き）</value>
+  </data>
+  <data name="ApiKeyUnconfiguredLabel" xml:space="preserve">
+    <value>Gemini APIキー：未設定（AIを使う操作には設定が必要です）</value>
+  </data>
+  <data name="ApiKeyFileSelectedFormat" xml:space="preserve">
+    <value>APIキー読込元ファイル選択済み：{0}（保存で暗号化登録します）</value>
+  </data>
+  <data name="ImportApiKeyFile" xml:space="preserve">
+    <value>テキストファイルからAPIキーを読込...</value>
+  </data>
+  <data name="ClearApiKeyLabel" xml:space="preserve">
+    <value>保存済みのAPIキーを削除する</value>
+  </data>
+  <data name="SaveButton" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>閉じる</value>
   </data>
   <data name="ExecutableMissing" xml:space="preserve">
     <value>起動するEXEの絶対パスと実在を確認してください。</value>
@@ -59,5 +110,155 @@
   </data>
   <data name="AutoStartTooLong" xml:space="preserve">
     <value>自動起動コマンドが長すぎます。配置先を確認してください。</value>
+  </data>
+  <data name="AiNotConfigured" xml:space="preserve">
+    <value>Gemini APIキーが未設定のため、AIを使う操作は実行できません。設定画面でAPIキーを登録してください。</value>
+  </data>
+  <data name="AiOfflineOrFailed" xml:space="preserve">
+    <value>オフラインまたはAI API通信エラーのため、AIを使う操作を実行できませんでした。</value>
+  </data>
+  <data name="AiRequestFailed" xml:space="preserve">
+    <value>AI応答の解析に失敗しました。再試行してください。</value>
+  </data>
+  <data name="AiReadyShort" xml:space="preserve">
+    <value>AI設定済</value>
+  </data>
+  <data name="AiUnconfiguredShort" xml:space="preserve">
+    <value>AI未設定</value>
+  </data>
+  <data name="HeaderStatusSummaryFormat" xml:space="preserve">
+    <value>常駐稼働中  |  登録文書: {0}件  |  {1}</value>
+  </data>
+  <data name="TabSearch" xml:space="preserve">
+    <value>統一検索</value>
+  </data>
+  <data name="TabStaging" xml:space="preserve">
+    <value>取り込み・編集中</value>
+  </data>
+  <data name="ResetSearchButton" xml:space="preserve">
+    <value>条件クリア</value>
+  </data>
+  <data name="TimeFilterLabel" xml:space="preserve">
+    <value>期間スライダー絞り込み</value>
+  </data>
+  <data name="AllPeriodsLabel" xml:space="preserve">
+    <value>全期間</value>
+  </data>
+  <data name="ChipRecent" xml:space="preserve">
+    <value>最近</value>
+  </data>
+  <data name="ChipSlightlyAgo" xml:space="preserve">
+    <value>少し前</value>
+  </data>
+  <data name="DocumentCandidatesHeading" xml:space="preserve">
+    <value>文書候補</value>
+  </data>
+  <data name="DocumentCandidatesCountFormat" xml:space="preserve">
+    <value>文書候補（{0}件）</value>
+  </data>
+  <data name="GroupSelectedButton" xml:space="preserve">
+    <value>選択文書を関連グループにまとめる</value>
+  </data>
+  <data name="AttachableFilesHeading" xml:space="preserve">
+    <value>添付可能ファイルリスト（文書カードへドラッグして添付）</value>
+  </data>
+  <data name="NextStepButton" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="OpenAction" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="HistoryAction" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="SaveMetadataAction" xml:space="preserve">
+    <value>見出し・要約を保存</value>
+  </data>
+  <data name="AddCategoryAction" xml:space="preserve">
+    <value>分類追加</value>
+  </data>
+  <data name="EditingBadge" xml:space="preserve">
+    <value>編集中コピーあり</value>
+  </data>
+  <data name="SourceHumanShort" xml:space="preserve">
+    <value>人</value>
+  </data>
+  <data name="SourceAiShort" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="GroupPeerFormat" xml:space="preserve">
+    <value>関連文書：{0} ({1})</value>
+  </data>
+  <data name="LeaveGroupAction" xml:space="preserve">
+    <value>グループ解除</value>
+  </data>
+  <data name="AttachmentItemFormat" xml:space="preserve">
+    <value>添付：{0}（{1}）</value>
+  </data>
+  <data name="DetachToStagingAction" xml:space="preserve">
+    <value>添付解除（入口へ戻す）</value>
+  </data>
+  <data name="StagingGuideNotice" xml:space="preserve">
+    <value>入口（Desktop\DocFileKuu）のファイルは自動でAI解析されます。非文書は文書カードへドロップして添付し、文書同士のドロップで関連グループにできます。</value>
+  </data>
+  <data name="RefreshStagingButton" xml:space="preserve">
+    <value>再走査</value>
+  </data>
+  <data name="RetryAiAnalysisButton" xml:space="preserve">
+    <value>未解析をAI再解析</value>
+  </data>
+  <data name="CommitOkButton" xml:space="preserve">
+    <value>OK（確定して書庫へ保存・片づける）</value>
+  </data>
+  <data name="StagingKindEditCopy" xml:space="preserve">
+    <value>既存文書の編集コピー</value>
+  </data>
+  <data name="StagingKindFolderZip" xml:space="preserve">
+    <value>付随フォルダー（ZIP添付）</value>
+  </data>
+  <data name="StagingKindDocument" xml:space="preserve">
+    <value>独立文書候補</value>
+  </data>
+  <data name="StagingKindNonDocument" xml:space="preserve">
+    <value>非文書（添付必須）</value>
+  </data>
+  <data name="AnalysisRunning" xml:space="preserve">
+    <value>AI解析中...</value>
+  </data>
+  <data name="AnalysisCompleted" xml:space="preserve">
+    <value>解析完了（手動で修正可能）</value>
+  </data>
+  <data name="AnalysisPending" xml:space="preserve">
+    <value>解析待ち</value>
+  </data>
+  <data name="TreatAsDocumentCheck" xml:space="preserve">
+    <value>独立文書として扱う</value>
+  </data>
+  <data name="StagingAttachedToFormat" xml:space="preserve">
+    <value>添付先指定済み：{0}</value>
+  </data>
+  <data name="StagingGroupedWithFormat" xml:space="preserve">
+    <value>関連文書グループ候補：{0}</value>
+  </data>
+  <data name="NonDocUnassignedNotice" xml:space="preserve">
+    <value>添付先未指定（文書カードへドロップして指定。未指定のままOKを押すと入口に残ります）</value>
+  </data>
+  <data name="StagingDragHint" xml:space="preserve">
+    <value>他の文書カードへドロップすると対等な関連文書グループになります</value>
+  </data>
+  <data name="ClearRelationButton" xml:space="preserve">
+    <value>指定解除</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>過去バージョンの確認・復元</value>
+  </data>
+  <data name="HistoryHeadingFormat" xml:space="preserve">
+    <value>履歴一覧：{0}</value>
+  </data>
+  <data name="PreviewVersionCopyButton" xml:space="preserve">
+    <value>コピーで内容を見る</value>
+  </data>
+  <data name="RestoreVersionButton" xml:space="preserve">
+    <value>新しい現行版として復元</value>
   </data>
 </root>
